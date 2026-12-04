@@ -1,0 +1,3 @@
+Anton, Archivo Black, Bebas Neue, Michroma y Rubik Mono One vienen de Google Fonts
+(github.com/google/fonts) y usan la SIL Open Font License 1.1: se pueden usar,
+incluir y redistribuir libremente, también en videos comerciales. https://openfontlicense.org
