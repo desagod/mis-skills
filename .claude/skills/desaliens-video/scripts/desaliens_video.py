@@ -46,19 +46,24 @@ def detect_beats(audio, start, dur):
     sr = 11025
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(start), "-t", str(dur), "-i", audio, "-ac", "1", "-ar", str(sr), "-f", "f32le", "-"], capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.float32)
-    hop = 256; n = len(x) // hop
-    if n < 50:
+    hop = 128; n = len(x) // hop
+    if n < 100:
         return 90.0, 0.0
     e = np.log1p(100 * np.sqrt((x[: n * hop].reshape(n, hop) ** 2).mean(1)))
-    on = np.maximum(0, np.diff(e, prepend=e[0])); on -= on.mean()
-    fps = sr / hop
-    ac = np.correlate(on, on, "full")[n - 1:]
-    lags = np.arange(len(ac)); bpm_l = 60 * fps / np.maximum(lags, 1)
-    ok = (bpm_l >= 70) & (bpm_l <= 180)
-    lag = lags[ok][np.argmax(ac[ok])]
-    bpm = 60 * fps / lag
-    period = lag
-    phase = max(range(int(period)), key=lambda p: on[p::int(period)].sum() if p < n else -1)
+    on = np.maximum(0, np.diff(e, prepend=e[0]))
+    fps = sr / hop; tt = np.arange(n) / fps
+    best = (-1, 90.0, 0.0)
+    for bpm in np.arange(70, 180.01, 0.25):  # el tempo cuyos golpes caen en más ataques
+        T = 60 / bpm
+        for ph in np.linspace(0, T, 24, endpoint=False):
+            grid = np.arange(ph, tt[-1], T)
+            sc = np.interp(grid, tt, on).mean() - np.interp(grid + T / 2, tt, on).mean() * 0.5
+            if sc > best[0]:
+                best = (sc, bpm, ph)
+    _, bpm, phase = best
+    if bpm > 140:  # los hi-hats engañan: para cortar se usa el pulso lento (trap a 150 = 75)
+        bpm /= 2
+    fps = 1.0
     return round(float(bpm), 1), phase / fps
 
 

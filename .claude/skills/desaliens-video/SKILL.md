@@ -21,7 +21,7 @@ Qué hace:
 - **Glitch**: separación RGB y flash de 4 cuadros en cada corte.
 - **Color** (`--grade`): `space` (sombras azul/verde, más contraste; por defecto), `dark` (frío y apagado) o `none`. Siempre lleva viñeta y grano.
 - **Encuadre** (`--fit`): los clips verticales se recortan; los horizontales van encajados sobre un fondo borroso. `crop` fuerza recorte.
-- **Letra** (`--lyrics`): grupos de 2–3 palabras al centro, la palabra que suena en color, con pop al entrar.
+- **Letra** (`--lyrics`): grupos de 2–3 palabras grandes al centro, la palabra que suena en color, con pop al entrar.
   - `.lrc` con tiempos de la canción: `[00:45.20] primera línea`. Una línea vacía con tiempo marca silencio.
   - `.txt` sin tiempos: reparte las líneas parejo en el video (menos preciso).
 - **Gancho** (`--hook`): caja blanca arriba los primeros 2.8 s. Es lo que detiene el scroll: frase corta y concreta.
