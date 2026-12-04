@@ -16,9 +16,9 @@ FONTS = os.path.join(HERE, "..", "fonts")
 W, H, FPS = 1080, 1920, 30
 
 STYLES = {  # fuente de letra, tamaño, mayúsculas, color de la palabra activa (ASS = &HBBGGRR), brillo
-    "alien":  dict(font="Rubik Mono One", size=64, upper=True,  accent="&H00FFA6&", glow="&H00FF7A&", hook_font="Michroma", hook_size=50),
-    "impact": dict(font="Anton",          size=112, upper=True, accent="&H00E6FF&", glow=None,        hook_font="Anton",    hook_size=78),
-    "clean":  dict(font="Archivo Black",  size=72, upper=False, accent="&H00FFA6&", glow=None,        hook_font="Archivo Black", hook_size=56),
+    "alien":  dict(font="Rubik Mono One", size=78, upper=True,  accent="&H00FFA6&", glow="&H00FF7A&", hook_font="Archivo Black", hook_size=66),
+    "impact": dict(font="Anton",          size=112, upper=True, accent="&H00E6FF&", glow=None,        hook_font="Anton",    hook_size=96),
+    "clean":  dict(font="Archivo Black",  size=84, upper=False, accent="&H00FFA6&", glow=None,        hook_font="Archivo Black", hook_size=66),
 }
 GRADES = {
     "space": "colorbalance=rs=-0.06:gs=0.04:bs=0.10:rm=-0.03:gm=0.05:bm=0.04:rh=0.02:bh=-0.02,eq=contrast=1.12:saturation=1.15:gamma=0.95",
@@ -155,8 +155,8 @@ ScaledBorderAndShadow: yes
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Cap,{st['font']},{st['size']},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,1,0,1,7,3,5,60,60,0,1
 Style: Glow,{st['font']},{st['size']},&HFF000000,&HFF000000,{st['glow'] or '&H00000000&'},&HFF000000,0,0,0,0,100,100,1,0,1,16,0,5,60,60,0,1
-Style: Hook,{st['hook_font']},{st['hook_size']},&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,18,0,8,90,90,0,1
-Style: End,Michroma,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,0,0,5,60,60,0,1
+Style: Hook,{st['hook_font']},{st['hook_size']},&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,22,0,8,110,110,250,1
+Style: End,Michroma,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,6,0,1,0,0,5,60,60,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -165,7 +165,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     Y = 1180
     for (a, b, text) in lyr:
         text = text.upper() if st["upper"] else text
-        groups = chunks(text, 12 if st["size"] > 90 else 14)
+        groups = chunks(text, 11 if st["size"] > 90 else 13)
         weights = [sum(len(w) + 2 for w in g) for g in groups]
         tot = sum(weights); t = a
         for g, wgt in zip(groups, weights):
@@ -185,11 +185,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 wt = we
             t = g_end
     if hook:
-        ev.append(f"Dialogue: 2,{ts(0)},{ts(hook_dur)},Hook,,0,0,0,,{{\\pos(540,300)\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,200)}}{ass_escape(hook)}")
+        ev.append(f"Dialogue: 2,{ts(0)},{ts(hook_dur)},Hook,,0,0,0,,{{\\fscx70\\fscy70\\t(0,120,\\fscx100\\fscy100)\\fad(0,200)}}{ass_escape(hook)}")
     end_t = max(0, total - 1.8)
     ev.append(f"Dialogue: 2,{ts(end_t)},{ts(total)},End,,0,0,0,,{{\\pos(540,880)\\fad(250,0)\\blur1}}DESALIENS")
     if handle:
-        ev.append(f"Dialogue: 2,{ts(end_t)},{ts(total)},End,,0,0,0,,{{\\pos(540,990)\\fs38\\fad(250,0)\\c&H00FFA6&}}{ass_escape(handle)}")
+        ev.append(f"Dialogue: 2,{ts(end_t)},{ts(total)},End,,0,0,0,,{{\\pos(540,1010)\\fs50\\fad(250,0)\\c&H00FFA6&}}{ass_escape(handle)}")
     open(path, "w", encoding="utf-8").write(hdr + "\n".join(ev) + "\n")
 
 
