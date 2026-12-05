@@ -17,6 +17,8 @@ Uso:
   python3 calculadora.py --gastos 8000       # guarda tus gastos mensuales (meta del colchón)
   python3 calculadora.py --casa 1800         # lo que le das a tu casa/mamá cada quincena
   python3 calculadora.py 3000 --extra        # lana extra (show, beat): no descuenta lo de casa
+  python3 calculadora.py --fijo gasolina 250 # gasto fijo por quincena que sale de tu 50% de Vivir
+  python3 calculadora.py --quitar-fijo dentista  # cuando ese gasto se acaba
 """
 
 import csv
@@ -140,6 +142,7 @@ def calcular(ingreso: float, factura: bool, cfg: dict, con_casa: bool = True) ->
         "a_etf": a_etf,
         "a_cripto": a_cripto,
         "notas": "",
+        "_fijos": (cfg.get("fijos_vivir", {}) if con_casa else {}),
         "_meta_colchon": meta_colchon,
         "_cetes_despues": cetes_actual + a_cetes,
     }
@@ -159,6 +162,14 @@ def imprimir(r: dict) -> None:
         print(f"  Queda para repartir:    {pesos(r['ingreso_neto'])}")
     print("-" * 46)
     print(f"  🏠 Vivir (50%):         {pesos(r['vivir'])}")
+    fijos = r.get("_fijos") or {}
+    if fijos:
+        for nombre, monto in fijos.items():
+            print(f"       ↳ {nombre:<16} -{pesos(num(monto))}")
+        libre = r["vivir"] - sum(num(m) for m in fijos.values())
+        print(f"       ↳ libre pa' ti:      {pesos(libre)}")
+        if libre < 0:
+            print("       ⚠️  Tus gastos fijos no caben en tu 50%. Platícalo con Claude.")
     print(f"  👽 Desaliens (30%):     {pesos(r['desaliens'])}")
     print(f"  📈 Invertir (20%):      {pesos(r['invertir'])}")
     print("-" * 46)
@@ -271,6 +282,26 @@ def main(args: list) -> None:
         cfg["aporte_casa"] = num(args[i + 1])
         guardar_config(cfg)
         print(f"✅ Cada quincena primero aparto {pesos(cfg['aporte_casa'])} pa' tu casa.")
+        return
+
+    if "--fijo" in args:
+        i = args.index("--fijo")
+        if i + 2 >= len(args):
+            print("Ej: python3 calculadora.py --fijo gasolina 250")
+            return
+        cfg.setdefault("fijos_vivir", {})[args[i + 1]] = num(args[i + 2])
+        guardar_config(cfg)
+        print(f"✅ Gasto fijo '{args[i + 1]}': {pesos(num(args[i + 2]))} por quincena (sale de Vivir).")
+        return
+
+    if "--quitar-fijo" in args:
+        i = args.index("--quitar-fijo")
+        nombre = args[i + 1] if i + 1 < len(args) else ""
+        if cfg.get("fijos_vivir", {}).pop(nombre, None) is not None:
+            guardar_config(cfg)
+            print(f"✅ Quité '{nombre}'. Esa lana ya queda libre pa' ti.")
+        else:
+            print(f"No encontré '{nombre}'. Tienes: {', '.join(cfg.get('fijos_vivir', {})) or 'ninguno'}")
         return
 
     numeros = [a for a in args if not a.startswith("--") and not _es_valor_de_flag(args, a)]

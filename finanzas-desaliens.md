@@ -36,6 +36,13 @@ Cada quincena le doy **$1,800 a mi mamá**. Eso sale **antes** de repartir, porq
 | 👽 Desaliens (30%) | $1,110 |
 | 📈 Invertir (20%) | $740 → CETES |
 
+**Gastos fijos que salen de mi 50% de Vivir ($1,850):**
+- ⛽ Gasolina: $250
+- 🦷 Dentista: $175
+- 🎧 **Libre para mí: $1,425** cada quincena
+
+Cuando termine con el dentista, esos $175 se me liberan (`python3 calculadora.py --quitar-fijo dentista`).
+
 Si me entra lana **extra** (un show, un beat vendido), ahí no se descuenta lo de mi mamá: se reparte completo con 50/30/20 (`python3 calculadora.py 2000 --extra`).
 
 ### ⚠️ Ajuste importante (que no traía el plan original): **el SAT va antes del 50/30/20**

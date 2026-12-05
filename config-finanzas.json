@@ -1,4 +1,8 @@
 {
   "gastos_mensuales": 5500.0,
-  "aporte_casa": 1800.0
+  "aporte_casa": 1800.0,
+  "fijos_vivir": {
+    "gasolina": 250.0,
+    "dentista": 175.0
+  }
 }
