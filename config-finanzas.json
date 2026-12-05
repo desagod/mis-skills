@@ -4,5 +4,8 @@
   "fijos_vivir": {
     "gasolina": 250.0,
     "dentista": 175.0
+  },
+  "fijos_desaliens": {
+    "claude": 200.0
   }
 }
