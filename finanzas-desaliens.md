@@ -23,6 +23,21 @@ Cada vez que me entra dinero (beats, shows, streams, colaboraciones, chamba extr
 | **30%** | 👽 **Desaliens** | Equipo, plugins, estudio, mezcla/master, merch, publicidad, videos, viajes a shows |
 | **20%** | 📈 **Invertir / guardar** | Colchón en CETES → ETFs S&P 500 → un poquito de BTC/ETH |
 
+### 🏡 Lo de mi mamá va primero
+
+Cada quincena le doy **$1,800 a mi mamá**. Eso sale **antes** de repartir, porque es un compromiso fijo:
+
+| Cada quincena | |
+|---|---|
+| Me pagan | $5,500 |
+| 🏡 Pa' mi mamá | −$1,800 |
+| **Queda para repartir** | **$3,700** |
+| 🏠 Vivir (50%) | $1,850 |
+| 👽 Desaliens (30%) | $1,110 |
+| 📈 Invertir (20%) | $740 → CETES |
+
+Si me entra lana **extra** (un show, un beat vendido), ahí no se descuenta lo de mi mamá: se reparte completo con 50/30/20 (`python3 calculadora.py 2000 --extra`).
+
 ### ⚠️ Ajuste importante (que no traía el plan original): **el SAT va antes del 50/30/20**
 
 Si facturo o me pagan con retención (shows con factura, regalías, plataformas), **primero aparto lo de impuestos** y lo que queda es lo que reparto.

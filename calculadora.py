@@ -15,6 +15,8 @@ Uso:
   python3 calculadora.py 15000 --guardar     # calcula y guarda en inversiones.csv
   python3 calculadora.py --resumen           # cómo va tu colchón, ETFs y cripto
   python3 calculadora.py --gastos 8000       # guarda tus gastos mensuales (meta del colchón)
+  python3 calculadora.py --casa 1800         # lo que le das a tu casa/mamá cada quincena
+  python3 calculadora.py 3000 --extra        # lana extra (show, beat): no descuenta lo de casa
 """
 
 import csv
@@ -38,7 +40,7 @@ CSV_PATH = CARPETA / "inversiones.csv"
 CONFIG_PATH = CARPETA / "config-finanzas.json"
 
 COLUMNAS = [
-    "fecha", "ingreso_bruto", "apartado_sat", "ingreso_neto",
+    "fecha", "ingreso_bruto", "apartado_sat", "aporte_casa", "ingreso_neto",
     "vivir", "desaliens", "invertir",
     "a_cetes", "a_etf", "a_cripto", "notas",
 ]
@@ -77,7 +79,8 @@ def num(valor) -> float:
 def totales() -> dict:
     """Suma lo que llevas metido en cada cosa según inversiones.csv."""
     t = {"ingreso_bruto": 0.0, "vivir": 0.0, "desaliens": 0.0, "invertir": 0.0,
-         "a_cetes": 0.0, "a_etf": 0.0, "a_cripto": 0.0, "apartado_sat": 0.0, "filas": 0}
+         "a_cetes": 0.0, "a_etf": 0.0, "a_cripto": 0.0, "apartado_sat": 0.0,
+         "aporte_casa": 0.0, "filas": 0}
     if not CSV_PATH.exists():
         return t
     with CSV_PATH.open(newline="", encoding="utf-8") as f:
@@ -89,9 +92,13 @@ def totales() -> dict:
     return t
 
 
-def calcular(ingreso: float, factura: bool, cfg: dict) -> dict:
+def calcular(ingreso: float, factura: bool, cfg: dict, con_casa: bool = True) -> dict:
     apartado_sat = round(ingreso * PCT_SAT, 2) if factura else 0.0
-    neto = ingreso - apartado_sat
+    # Lo de casa (mamá) sale primero, antes del 50/30/20
+    aporte_casa = 0.0
+    if con_casa:
+        aporte_casa = round(min(num(cfg.get("aporte_casa", 0)), ingreso - apartado_sat), 2)
+    neto = ingreso - apartado_sat - aporte_casa
 
     vivir = round(neto * PCT_VIVIR, 2)
     desaliens = round(neto * PCT_DESALIENS, 2)
@@ -124,6 +131,7 @@ def calcular(ingreso: float, factura: bool, cfg: dict) -> dict:
         "fecha": date.today().isoformat(),
         "ingreso_bruto": round(ingreso, 2),
         "apartado_sat": apartado_sat,
+        "aporte_casa": aporte_casa,
         "ingreso_neto": round(neto, 2),
         "vivir": vivir,
         "desaliens": desaliens,
@@ -145,6 +153,9 @@ def imprimir(r: dict) -> None:
     print(f"  Te entró:               {pesos(r['ingreso_bruto'])}")
     if r["apartado_sat"]:
         print(f"  Aparta pa'l SAT (3%):  -{pesos(r['apartado_sat'])}")
+    if r["aporte_casa"]:
+        print(f"  🏡 Pa' tu casa/mamá:   -{pesos(r['aporte_casa'])}")
+    if r["apartado_sat"] or r["aporte_casa"]:
         print(f"  Queda para repartir:    {pesos(r['ingreso_neto'])}")
     print("-" * 46)
     print(f"  🏠 Vivir (50%):         {pesos(r['vivir'])}")
@@ -196,6 +207,7 @@ def resumen(cfg: dict) -> None:
     print(f"  Total que te ha entrado: {pesos(t['ingreso_bruto'])}")
     print(f"  Pa' vivir:              {pesos(t['vivir'])}")
     print(f"  Pa' Desaliens:          {pesos(t['desaliens'])}")
+    print(f"  Pa' tu casa/mamá:       {pesos(t['aporte_casa'])}")
     print(f"  Apartado SAT:           {pesos(t['apartado_sat'])}")
     print("-" * 46)
     print(f"  CETES (colchón):        {pesos(t['a_cetes'])}")
@@ -228,6 +240,11 @@ def preguntar_numero(texto: str) -> float:
             print("   Pon solo el número, ej: 12500")
 
 
+def _es_valor_de_flag(args: list, a: str) -> bool:
+    i = args.index(a)
+    return i > 0 and args[i - 1] in ("--gastos", "--casa")
+
+
 def main(args: list) -> None:
     cfg = leer_config()
 
@@ -246,13 +263,26 @@ def main(args: list) -> None:
               f"meta de colchón: {pesos(cfg['gastos_mensuales'] * MESES_COLCHON)}")
         return
 
-    numeros = [a for a in args if not a.startswith("--")]
+    if "--casa" in args:
+        i = args.index("--casa")
+        if i + 1 >= len(args):
+            print("Pon la cantidad, ej: python3 calculadora.py --casa 1800")
+            return
+        cfg["aporte_casa"] = num(args[i + 1])
+        guardar_config(cfg)
+        print(f"✅ Cada quincena primero aparto {pesos(cfg['aporte_casa'])} pa' tu casa.")
+        return
+
+    numeros = [a for a in args if not a.startswith("--") and not _es_valor_de_flag(args, a)]
     interactivo = not numeros
 
     if interactivo:
         print("\n👽 Calculadora Desaliens 50/30/20\n")
         ingreso = preguntar_numero("¿Cuánto ganaste? $")
         factura = input("¿Esto lo facturaste / te lo pagaron con factura? (s/n): ").strip().lower().startswith("s")
+        con_casa = True
+        if cfg.get("aporte_casa"):
+            con_casa = input(f"¿Es tu quincena? (aparto {pesos(num(cfg['aporte_casa']))} pa' tu casa) (s/n): ").strip().lower().startswith("s")
         if not cfg.get("gastos_mensuales"):
             g = preguntar_numero("¿Cuánto gastas al mes para vivir? (para tu meta de colchón) $")
             if g > 0:
@@ -261,8 +291,9 @@ def main(args: list) -> None:
     else:
         ingreso = num(numeros[0])
         factura = "--factura" in args
+        con_casa = "--extra" not in args
 
-    r = calcular(ingreso, factura, cfg)
+    r = calcular(ingreso, factura, cfg, con_casa)
     imprimir(r)
 
     if "--guardar" in args:
