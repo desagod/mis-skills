@@ -44,8 +44,8 @@ Cada quincena le doy **$1,800 a mi mamá**. Eso sale **antes** de repartir, porq
 Cuando termine con el dentista, esos $175 se me liberan (`python3 calculadora.py --quitar-fijo dentista`).
 
 **Gastos fijos que salen de mi 30% de Desaliens ($1,110):**
-- 🤖 Claude Pro: ~$200 por quincena (cobra ~$20 USD al mes; el monto exacto en pesos sale en mi estado de cuenta)
-- 🎛️ **Libre para Desaliens: ~$910** cada quincena
+- 🤖 Claude Pro: $174.50 por quincena ($349 al mes)
+- 🎛️ **Libre para Desaliens: $935.50** cada quincena
 - BeatStars se paga una vez al año: lo pago de la bolsa de Desaliens cuando se renueve.
 
 Si me entra lana **extra** (un show, un beat vendido), ahí no se descuenta lo de mi mamá: se reparte completo con 50/30/20 (`python3 calculadora.py 2000 --extra`).
