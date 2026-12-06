@@ -191,3 +191,19 @@ Y una vez al mes:
 - ❌ No vendo mis ETFs porque bajaron una semana.
 - ❌ No paso del 5% en cripto, aunque esté subiendo mucho.
 - ❌ No le doy mis contraseñas ni códigos a nadie, aunque diga que es "del banco" o "de soporte".
+
+---
+
+## 7. Diciembre y el aguinaldo 🎁
+
+Si me pagan por nómina, por ley me dan aguinaldo antes del **20 de diciembre** (mínimo 15 días de sueldo).
+
+| | % del aguinaldo |
+|---|---|
+| 🎁 Regalos y fiestas | ~50% |
+| 💰 Colchón en CETES | ~30% |
+| 🎧 Gustos / Desaliens | ~20% |
+
+- Los regalos **no** se pagan con tarjeta de crédito si no la puedo liquidar completa el siguiente mes.
+- Antes de comprar me pongo un **tope** y lo respeto.
+- Si una quincena meto menos a CETES por fiestas, no pasa nada: lo recupero con el aguinaldo o en enero. Lo importante es **no dejar de meter**, aunque sean $100.
