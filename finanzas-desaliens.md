@@ -207,3 +207,30 @@ Si me pagan por nómina, por ley me dan aguinaldo antes del **20 de diciembre** 
 - Los regalos **no** se pagan con tarjeta de crédito si no la puedo liquidar completa el siguiente mes.
 - Antes de comprar me pongo un **tope** y lo respeto.
 - Si una quincena meto menos a CETES por fiestas, no pasa nada: lo recupero con el aguinaldo o en enero. Lo importante es **no dejar de meter**, aunque sean $100.
+
+---
+
+## 8. Mi plan en números (la escalera) 🪜
+
+**Fase 1 — Colchón (ahora → ~10–11 meses):** $740 cada quincena a CETES (BONDDIA / CETES 28 días con reinversión). Meta: $16,500. Con 30% del aguinaldo llega como 1 mes antes.
+
+**Fase 2 — Crecer (cuando el colchón esté lleno):** los mismos $740 cada quincena ($1,480 al mes) se van a un ETF del S&P 500. No se vende, no se toca.
+
+**La escalera:** cada vez que suba lo que gano (más shows, más beats, aumento), subo lo que invierto:
+
+| Etapa | Invierto al mes |
+|---|---|
+| Años 1–2 | $1,480 |
+| Años 3–5 | $2,500 |
+| Año 6 en adelante | $4,000 |
+
+Ejemplo con 8% anual (solo para practicar, **no es promesa**; en la vida real unos años se gana más, otros menos y otros se pierde):
+
+| Años | Lo que metí | Podría tener |
+|---|---|---|
+| 5 | $125,520 | ~$150,000 |
+| 10 | $365,520 | ~$517,000 |
+| 20 | $845,520 | ~$1,880,000 |
+| 30 | $1,325,520 | ~$4,900,000 |
+
+Reglas: no sacar las ganancias, no vender por miedo, dejar que el tiempo haga su chamba.
