@@ -234,3 +234,14 @@ Ejemplo con 8% anual (solo para practicar, **no es promesa**; en la vida real un
 | 30 | $1,325,520 | ~$4,900,000 |
 
 Reglas: no sacar las ganancias, no vender por miedo, dejar que el tiempo haga su chamba.
+
+---
+
+## 9. Day trading: solo para practicar 🎮
+
+Tengo instaladas las skills `/trader-*` en este proyecto. Mi regla:
+
+- **Solo práctica / simulación.** Cero dinero real mientras lleno el colchón.
+- **Nunca** conecto mi cuenta de bróker ni uso dinero del colchón o de mis ETFs.
+- Si algún día pruebo con dinero real, sale **solo del 10% picante** y con límites puestos en `/trader-risk`.
+- Lo que más me sirve para mi plan: `/trader-analyst` (entender si a una empresa le va bien) y `/trader-timemachine` (ver que la mayoría de las jugadas son casi un volado).
