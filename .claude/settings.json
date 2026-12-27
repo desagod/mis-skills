@@ -5,9 +5,16 @@
         "source": "github",
         "repo": "openai/codex-plugin-cc"
       }
+    },
+    "cli-anything": {
+      "source": {
+        "source": "github",
+        "repo": "HKUDS/CLI-Anything"
+      }
     }
   },
   "enabledPlugins": {
-    "codex@openai-codex": true
+    "codex@openai-codex": true,
+    "cli-anything@cli-anything": true
   }
 }
